@@ -3,6 +3,7 @@ package kg.attractor.aviasale.controller;
 import kg.attractor.aviasale.model.City;
 import kg.attractor.aviasale.repository.CityRepository;
 import kg.attractor.aviasale.service.TicketService;
+import lombok.AllArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Controller;
@@ -17,16 +18,12 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 @Controller
+@AllArgsConstructor(onConstructor_ = {@Autowired})
 public class SearchController {
 
     private final CityRepository cityRepository;
     private final TicketService ticketService;
 
-    @Autowired
-    public SearchController(CityRepository cityRepository, TicketService ticketService) {
-        this.cityRepository = cityRepository;
-        this.ticketService = ticketService;
-    }
 
     @GetMapping("/search/suggestions")
     public @ResponseBody List<String> getCitySuggestions(@RequestParam String query) {

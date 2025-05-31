@@ -3,6 +3,7 @@ package kg.attractor.aviasale.controller;
 import kg.attractor.aviasale.model.Ticket;
 import kg.attractor.aviasale.service.BookingService;
 import kg.attractor.aviasale.service.TicketService;
+import lombok.AllArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -13,16 +14,11 @@ import org.springframework.web.bind.annotation.RequestParam;
 import java.security.Principal;
 
 @Controller
+@AllArgsConstructor(onConstructor_ = {@Autowired})
 public class BookingController {
 
     private final BookingService bookingService;
     private final TicketService ticketService;
-
-    @Autowired
-    public BookingController(BookingService bookingService, TicketService ticketService) {
-        this.bookingService = bookingService;
-        this.ticketService = ticketService;
-    }
 
     @GetMapping("/book/ticket")
     public String showBookingModal(@RequestParam Integer ticketId, Model model) {

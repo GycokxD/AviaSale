@@ -7,6 +7,7 @@ import kg.attractor.aviasale.model.Company;
 import kg.attractor.aviasale.model.Ticket;
 import kg.attractor.aviasale.repository.CityRepository;
 import kg.attractor.aviasale.service.CompanyService;
+import lombok.AllArgsConstructor;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -23,18 +24,13 @@ import java.util.Optional;
 
 @Controller
 @RequestMapping("/company")
+@AllArgsConstructor(onConstructor_ = {@Autowired})
 public class CompanyController {
 
     private static final Logger log = LoggerFactory.getLogger(CompanyController.class);
 
     private final CompanyService companyService;
     private final CityRepository cityRepository;
-
-    @Autowired
-    public CompanyController(CompanyService companyService, CityRepository cityRepository) {
-        this.companyService = companyService;
-        this.cityRepository = cityRepository;
-    }
 
     @GetMapping
     public String showCompanyDashboard(Model model, Principal principal,

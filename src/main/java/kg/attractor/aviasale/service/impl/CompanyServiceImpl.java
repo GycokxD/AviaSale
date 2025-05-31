@@ -4,6 +4,7 @@ import kg.attractor.aviasale.dto.FlightCreationDTO;
 import kg.attractor.aviasale.model.*;
 import kg.attractor.aviasale.repository.*;
 import kg.attractor.aviasale.service.CompanyService;
+import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -23,6 +24,7 @@ import java.util.Optional;
 
 @Slf4j
 @Service
+@AllArgsConstructor(onConstructor_ = {@Autowired})
 public class CompanyServiceImpl implements CompanyService {
 
     private final UserRepository userRepository;
@@ -34,20 +36,6 @@ public class CompanyServiceImpl implements CompanyService {
     private final BookingRepository bookingRepository;
 
     private final String uploadDir = "uploads/logos/";
-
-    @Autowired
-    public CompanyServiceImpl(UserRepository userRepository, CompanyRepository companyRepository,
-                              FlightRepository flightRepository, CityRepository cityRepository,
-                              TicketClassRepository ticketClassRepository, TicketRepository ticketRepository,
-                              BookingRepository bookingRepository) {
-        this.userRepository = userRepository;
-        this.companyRepository = companyRepository;
-        this.flightRepository = flightRepository;
-        this.cityRepository = cityRepository;
-        this.ticketClassRepository = ticketClassRepository;
-        this.ticketRepository = ticketRepository;
-        this.bookingRepository = bookingRepository;
-    }
 
     @Override
     public Optional<Company> getCompanyByEmail(String email) {

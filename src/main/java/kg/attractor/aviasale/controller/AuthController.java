@@ -4,6 +4,7 @@ import jakarta.validation.Valid;
 import kg.attractor.aviasale.dto.LoginDTO;
 import kg.attractor.aviasale.dto.RegisterDTO;
 import kg.attractor.aviasale.service.UserService;
+import lombok.AllArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -12,14 +13,10 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 
 @Controller
+@AllArgsConstructor(onConstructor_ = {@Autowired})
 public class AuthController {
 
     private final UserService userService;
-
-    @Autowired
-    public AuthController(UserService userService) {
-        this.userService = userService;
-    }
 
     @GetMapping("/login")
     public String showLoginForm(Model model) {

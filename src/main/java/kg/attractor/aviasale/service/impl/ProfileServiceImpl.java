@@ -6,22 +6,18 @@ import kg.attractor.aviasale.model.User;
 import kg.attractor.aviasale.repository.BookingRepository;
 import kg.attractor.aviasale.repository.UserRepository;
 import kg.attractor.aviasale.service.ProfileService;
+import lombok.AllArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 @Service
+@AllArgsConstructor(onConstructor_ = {@Autowired})
 public class ProfileServiceImpl implements ProfileService {
 
     private final UserRepository userRepository;
     private final BookingRepository bookingRepository;
-
-    @Autowired
-    public ProfileServiceImpl(UserRepository userRepository, BookingRepository bookingRepository) {
-        this.userRepository = userRepository;
-        this.bookingRepository = bookingRepository;
-    }
 
     @Override
     public ProfileDTO getProfile(String email) {

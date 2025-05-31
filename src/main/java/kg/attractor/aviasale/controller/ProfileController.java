@@ -3,6 +3,7 @@ package kg.attractor.aviasale.controller;
 import jakarta.validation.Valid;
 import kg.attractor.aviasale.dto.ProfileDTO;
 import kg.attractor.aviasale.service.ProfileService;
+import lombok.AllArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Controller;
@@ -15,14 +16,10 @@ import org.springframework.web.bind.annotation.RequestParam;
 import java.security.Principal;
 
 @Controller
+@AllArgsConstructor(onConstructor_ = {@Autowired})
 public class ProfileController {
 
     private final ProfileService profileService;
-
-    @Autowired
-    public ProfileController(ProfileService profileService) {
-        this.profileService = profileService;
-    }
 
     @GetMapping("/profile")
     public String showProfile(Model model, Principal principal,

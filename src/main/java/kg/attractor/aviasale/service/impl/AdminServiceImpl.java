@@ -7,6 +7,7 @@ import kg.attractor.aviasale.model.Role;
 import kg.attractor.aviasale.model.User;
 import kg.attractor.aviasale.repository.*;
 import kg.attractor.aviasale.service.AdminService;
+import lombok.AllArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -16,6 +17,7 @@ import org.springframework.stereotype.Service;
 import java.util.Collections;
 
 @Service
+@AllArgsConstructor(onConstructor_ = {@Autowired})
 public class AdminServiceImpl implements AdminService {
 
     private final UserRepository userRepository;
@@ -24,18 +26,6 @@ public class AdminServiceImpl implements AdminService {
     private final PasswordEncoder passwordEncoder;
     private final BookingRepository bookingRepository;
     private final FlightRepository flightRepository;
-
-    @Autowired
-    public AdminServiceImpl(UserRepository userRepository, RoleRepository roleRepository,
-                            CompanyRepository companyRepository, PasswordEncoder passwordEncoder,
-                            BookingRepository bookingRepository, FlightRepository flightRepository) {
-        this.userRepository = userRepository;
-        this.roleRepository = roleRepository;
-        this.companyRepository = companyRepository;
-        this.passwordEncoder = passwordEncoder;
-        this.bookingRepository = bookingRepository;
-        this.flightRepository = flightRepository;
-    }
 
     @Override
     public void createCompany(String name, String email, String password, String phoneNumber) {

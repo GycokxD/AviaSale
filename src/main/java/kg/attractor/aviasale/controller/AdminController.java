@@ -2,6 +2,7 @@ package kg.attractor.aviasale.controller;
 
 import kg.attractor.aviasale.model.Booking;
 import kg.attractor.aviasale.service.AdminService;
+import lombok.AllArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
@@ -12,14 +13,10 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
 @Controller
+@AllArgsConstructor(onConstructor_ = {@Autowired})
 public class AdminController {
 
     private final AdminService adminService;
-
-    @Autowired
-    public AdminController(AdminService adminService) {
-        this.adminService = adminService;
-    }
 
     @GetMapping("/admin")
     public String showAdminDashboard(Model model,

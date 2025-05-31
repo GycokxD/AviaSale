@@ -6,6 +6,7 @@ import kg.attractor.aviasale.model.User;
 import kg.attractor.aviasale.repository.CityRepository;
 import kg.attractor.aviasale.repository.UserRepository;
 import kg.attractor.aviasale.service.FlightSearchService;
+import lombok.AllArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
@@ -20,20 +21,13 @@ import java.security.Principal;
 import java.util.Optional;
 
 @Controller
+@AllArgsConstructor(onConstructor_ = {@Autowired})
 public class HomeController {
 
     private final CityRepository cityRepository;
     private final FlightSearchService flightSearchService;
     private final UserRepository userRepository;
 
-    @Autowired
-    public HomeController(CityRepository cityRepository,
-                          FlightSearchService flightSearchService,
-                          UserRepository userRepository) {
-        this.cityRepository = cityRepository;
-        this.flightSearchService = flightSearchService;
-        this.userRepository = userRepository;
-    }
 
     @GetMapping("/")
     public String home(@ModelAttribute SearchCriteria criteria,
