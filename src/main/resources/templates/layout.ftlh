@@ -40,7 +40,7 @@
         <a href="/" class="text-white text-decoration-none fs-3 fw-bold">AviaSale</a>
         <nav class="d-flex gap-4">
             <a href="/" class="nav-link text-white">Home</a>
-            <a href="/search" class="nav-link text-white">Search Flights</a>
+            <a href="/company" class="nav-link text-white">Company</a>
             <#if SPRING_SECURITY_CONTEXT??>
                 <a href="/profile" class="nav-link text-white">Profile</a>
                 <a href="/logout" class="nav-link text-white">Logout</a>
@@ -60,9 +60,9 @@
     <div class="container text-center">
         <p>&copy; 2025 AviaSale. All rights reserved.</p>
         <p class="mt-2">
-            <a href="/about" class="text-white nav-link">About</a> |
-            <a href="/contact" class="text-white nav-link">Contact</a> |
-            <a href="/terms" class="text-white nav-link">Terms of Service</a>
+            <a href="#" class="text-white nav-link">About</a>
+            <a href="#" class="text-white nav-link">Contact</a>
+            <a href="#" class="text-white nav-link">Terms of Service</a>
         </p>
     </div>
 </footer>
