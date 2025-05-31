@@ -14,19 +14,34 @@ import java.util.stream.Collectors;
 @Service
 public class CustomUserDetailsService implements UserDetailsService {
 
+    private final UserRepository userRepository;
+
     @Autowired
-    private UserRepository userRepository;
+    public CustomUserDetailsService(UserRepository userRepository) {
+        this.userRepository = userRepository;
+    }
 
     @Override
     public UserDetails loadUserByUsername(String email) throws UsernameNotFoundException {
         User user = userRepository.findByEmail(email)
-                .orElseThrow(() -> new UsernameNotFoundException("User not found with email: " + email));
+                .orElseThrow(() -> {
+                    System.out.println("User not found with email: " + email);
+                    return new UsernameNotFoundException("User not found with email: " + email);
+                });
+
+        System.out.println("User found: " + user.getEmail() + ", Enabled: " + user.isEnabled() + ", Roles: " + user.getRoles());
+
+        if (!user.isEnabled()) {
+            throw new UsernameNotFoundException("User account is disabled: " + email);
+        }
 
         return new org.springframework.security.core.userdetails.User(
                 user.getEmail(),
                 user.getPassword(),
-                user.isEnabled(),
-                true, true, true,
+                true,
+                true,
+                true,
+                true,
                 user.getRoles().stream()
                         .map(role -> new SimpleGrantedAuthority("ROLE_" + role.getRole()))
                         .collect(Collectors.toList())

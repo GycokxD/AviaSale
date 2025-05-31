@@ -14,8 +14,12 @@ import org.springframework.web.bind.annotation.PostMapping;
 @Controller
 public class AuthController {
 
+    private final UserService userService;
+
     @Autowired
-    private UserService userService;
+    public AuthController(UserService userService) {
+        this.userService = userService;
+    }
 
     @GetMapping("/login")
     public String showLoginForm(Model model) {
@@ -36,9 +40,12 @@ public class AuthController {
         }
         try {
             userService.registerUser(user);
-            return "redirect:/login?success";
+            return "redirect:/login?success=Registration successful! Please log in.";
         } catch (IllegalArgumentException e) {
             model.addAttribute("error", e.getMessage());
+            return "auth/register";
+        } catch (Exception e) {
+            model.addAttribute("error", "An unexpected error occurred. Please try again.");
             return "auth/register";
         }
     }

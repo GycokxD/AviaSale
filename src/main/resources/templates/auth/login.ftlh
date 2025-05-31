@@ -3,10 +3,10 @@
     <div class="bg-white p-4 rounded shadow mx-auto" style="max-width: 28rem;">
         <h2 class="text-center mb-4 fw-bold">Login to AviaSale</h2>
         <#if RequestParameters.success??>
-            <p class="text-success text-center mb-4">Registration successful! Please log in.</p>
+            <p class="text-success text-center mb-4">${RequestParameters.success}</p>
         </#if>
-        <#if SPRING_SECURITY_LAST_EXCEPTION??>
-            <p class="text-danger text-center mb-4">Invalid email or password</p>
+        <#if RequestParameters.error??>
+            <p class="text-danger text-center mb-4">${RequestParameters.error}</p>
         </#if>
         <#if errors??>
             <p class="text-danger text-center mb-4">Please correct the errors below</p>
@@ -15,7 +15,7 @@
             <div>
                 <label for="email" class="form-label">Email</label>
                 <input type="email" id="email" name="username" required class="form-input"
-                       value="${(login.email)!''}">
+                       value="${(login.email)!''}" placeholder="example@aviasale.com">
                 <#if errors?? && errors.hasFieldErrors('email')>
                     <p class="text-danger small">${errors.getFieldError('email').defaultMessage}</p>
                 </#if>

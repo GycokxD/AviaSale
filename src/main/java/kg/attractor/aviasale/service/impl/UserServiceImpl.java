@@ -15,23 +15,33 @@ import java.util.Collections;
 @Service
 public class UserServiceImpl implements UserService {
 
-    @Autowired
-    private UserRepository userRepository;
+    private final UserRepository userRepository;
+    private final RoleRepository roleRepository;
+    private final PasswordEncoder passwordEncoder;
 
     @Autowired
-    private RoleRepository roleRepository;
-
-    @Autowired
-    private PasswordEncoder passwordEncoder;
+    public UserServiceImpl(UserRepository userRepository, RoleRepository roleRepository, PasswordEncoder passwordEncoder) {
+        this.userRepository = userRepository;
+        this.roleRepository = roleRepository;
+        this.passwordEncoder = passwordEncoder;
+    }
 
     @Override
     public void registerUser(RegisterDTO dto) {
+        if (!dto.getPassword().equals(dto.getConfirmPassword())) {
+            throw new IllegalArgumentException("Passwords do not match");
+        }
+
         if (userRepository.findByEmail(dto.getEmail()).isPresent()) {
             throw new IllegalArgumentException("Email already exists");
         }
 
+        if (userRepository.findByPhoneNumber(dto.getPhoneNumber()).isPresent()) {
+            throw new IllegalArgumentException("Phone number already exists");
+        }
+
         Role userRole = roleRepository.findByRole("USER")
-                .orElseThrow(() -> new IllegalStateException("USER role not found"));
+                .orElseThrow(() -> new IllegalStateException("USER role not found. Please ensure roles are initialized."));
 
         User user = User.builder()
                 .name(dto.getName())
@@ -43,6 +53,10 @@ public class UserServiceImpl implements UserService {
                 .roles(Collections.singleton(userRole))
                 .build();
 
-        userRepository.save(user);
+        try {
+            userRepository.save(user);
+        } catch (Exception e) {
+            throw new IllegalStateException("Failed to save user. Please try again.", e);
+        }
     }
 }

@@ -33,7 +33,7 @@
             <div>
                 <label for="phoneNumber" class="form-label">Phone Number</label>
                 <input type="text" id="phoneNumber" name="phoneNumber" required class="form-input"
-                       value="${(user.phoneNumber)!''}">
+                       placeholder="+996123456789" value="${(user.phoneNumber)!''}">
                 <#if errors?? && errors.hasFieldErrors('phoneNumber')>
                     <p class="text-danger small">${errors.getFieldError('phoneNumber').defaultMessage}</p>
                 </#if>
