@@ -1,0 +1,131 @@
+databaseChangeLog:
+  - changeSet:
+      id: 002_initial_data
+      author: DENISTRONIN
+      changes:
+        - sql:
+            sql: |
+              INSERT INTO roles (role) VALUES 
+              ('USER'),
+              ('COMPANY'),
+              ('ADMIN');
+
+        - sql:
+            sql: |
+              INSERT INTO users (name, surname, email, password, phone_number, enabled) VALUES
+              ('Admin', 'Admin', 'admin@aviasale.com', '$2a$12$QnZtwATIfYX4ikKaPiRmqu.w4hzvTCpL.bHxRaS8C98ChpHWpzqyq', '+996123456789', true), 
+              ('SkyTravel', 'Main', 'skytravel@aviasale.com', '$2a$12$QnZtwATIfYX4ikKaPiRmqu.w4hzvTCpL.bHxRaS8C98ChpHWpzqyq', '+996987654321', true),
+              ('John', 'Doe', 'john.doe@aviasale.com', '$2a$12$QnZtwATIfYX4ikKaPiRmqu.w4hzvTCpL.bHxRaS8C98ChpHWpzqyq', '+996555123456', true),
+              ('Jane', 'Smith', 'jane.smith@aviasale.com', '$2a$12$QnZtwATIfYX4ikKaPiRmqu.w4hzvTCpL.bHxRaS8C98ChpHWpzqyq', '+996555987654', true);
+
+        - sql:
+            sql: |
+              INSERT INTO users_roles (user_id, role_id)
+              SELECT u.id, r.id 
+              FROM users u, roles r 
+              WHERE 
+                (u.email = 'admin@aviasale.com' AND r.role = 'ADMIN') OR
+                (u.email = 'skytravel@aviasale.com' AND r.role = 'COMPANY') OR
+                (u.email = 'john.doe@aviasale.com' AND r.role = 'USER') OR
+                (u.email = 'jane.smith@aviasale.com' AND r.role = 'USER');
+
+        - sql:
+            sql: |
+              INSERT INTO companies (name, logo, user_id) 
+              SELECT 'SkyTravel', '/uploads/logos/skytravel.png', id 
+              FROM users WHERE email = 'skytravel@aviasale.com';
+
+        - sql:
+            sql: |
+              INSERT INTO cities (name) VALUES 
+              ('Bishkek'),
+              ('Almaty'),
+              ('Astana');
+
+        - sql:
+            sql: |
+              INSERT INTO ticket_classes (class) VALUES 
+              ('ECONOMY'),
+              ('BUSINESS');
+
+        - sql:
+            sql: |
+              INSERT INTO flights (flight_number, departure_city_id, arrival_city_id, departure_time, arrival_time, company_id)
+              SELECT 
+                'SKY123', 
+                (SELECT id FROM cities WHERE name = 'Bishkek'), 
+                (SELECT id FROM cities WHERE name = 'Almaty'), 
+                '2025-06-01 10:00:00', 
+                '2025-06-01 12:00:00',
+                (SELECT id FROM companies WHERE name = 'SkyTravel')
+              UNION ALL
+              SELECT 
+                'SKY456', 
+                (SELECT id FROM cities WHERE name = 'Almaty'), 
+                (SELECT id FROM cities WHERE name = 'Astana'), 
+                '2025-06-02 14:00:00', 
+                '2025-06-02 16:30:00',
+                (SELECT id FROM companies WHERE name = 'SkyTravel');
+
+        - sql:
+            sql: |
+              INSERT INTO tickets (flight_id, seat_number, class_id, price, is_available, created_date)
+              SELECT 
+                (SELECT id FROM flights WHERE flight_number = 'SKY123'),
+                seat,
+                (SELECT id FROM ticket_classes WHERE class = class_name),
+                price,
+                available,
+                '2025-05-31 12:00:00'
+              FROM (
+                VALUES 
+                  ('A1', 'ECONOMY', 100.00, true),
+                  ('A2', 'ECONOMY', 100.00, true),
+                  ('A3', 'ECONOMY', 100.00, true),
+                  ('A4', 'ECONOMY', 100.00, true),
+                  ('A5', 'ECONOMY', 100.00, true),
+                  ('A6', 'ECONOMY', 100.00, true),
+                  ('A7', 'ECONOMY', 100.00, true),
+                  ('B1', 'BUSINESS', 200.00, true),
+                  ('B2', 'BUSINESS', 200.00, true),
+                  ('B3', 'BUSINESS', 200.00, false)
+              ) AS t(seat, class_name, price, available);
+
+        - sql:
+            sql: |
+              INSERT INTO tickets (flight_id, seat_number, class_id, price, is_available, created_date)
+              SELECT 
+                (SELECT id FROM flights WHERE flight_number = 'SKY456'),
+                seat,
+                (SELECT id FROM ticket_classes WHERE class = class_name),
+                price,
+                available,
+                '2025-05-31 12:00:00'
+              FROM (
+                VALUES 
+                  ('A1', 'ECONOMY', 120.00, true),
+                  ('A2', 'ECONOMY', 120.00, true),
+                  ('A3', 'ECONOMY', 120.00, true),
+                  ('A4', 'ECONOMY', 120.00, true),
+                  ('A5', 'ECONOMY', 120.00, true),
+                  ('A6', 'ECONOMY', 120.00, true),
+                  ('A7', 'ECONOMY', 120.00, true),
+                  ('B1', 'BUSINESS', 250.00, true),
+                  ('B2', 'BUSINESS', 250.00, true),
+                  ('B3', 'BUSINESS', 250.00, true)
+              ) AS t(seat, class_name, price, available);
+
+        - sql:
+            sql: |
+              INSERT INTO bookings (user_id, ticket_id, booking_time, is_confirmed)
+              SELECT 
+                (SELECT id FROM users WHERE email = 'john.doe@aviasale.com'),
+                (SELECT id FROM tickets WHERE flight_id = (SELECT id FROM flights WHERE flight_number = 'SKY123') AND seat_number = 'B3'),
+                '2025-05-31 13:00:00',
+                true
+              UNION ALL
+              SELECT 
+                (SELECT id FROM users WHERE email = 'jane.smith@aviasale.com'),
+                (SELECT id FROM tickets WHERE flight_id = (SELECT id FROM flights WHERE flight_number = 'SKY123') AND seat_number = 'B2'),
+                '2025-05-31 14:00:00',
+                true;
