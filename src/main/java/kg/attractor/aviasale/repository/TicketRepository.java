@@ -21,4 +21,6 @@ public interface TicketRepository extends JpaRepository<Ticket, Integer> {
             @Param("departureDate") LocalDate departureDate,
             Pageable pageable
     );
+
+    Page<Ticket> findByFlightId(Integer flightId, Pageable pageable);
 }

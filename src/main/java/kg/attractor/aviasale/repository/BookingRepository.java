@@ -1,0 +1,16 @@
+package kg.attractor.aviasale.repository;
+
+import kg.attractor.aviasale.model.Booking;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
+
+public interface BookingRepository extends JpaRepository<Booking, Integer> {
+    Page<Booking> findByUserId(Integer userId, Pageable pageable);
+    Page<Booking> findByTicketFlightCompanyId(Integer companyId, Pageable pageable);
+
+    @Query("SELECT COUNT(b) FROM Booking b WHERE b.ticket.flight.company.id = :companyId AND b.isConfirmed = :isConfirmed")
+    long countByTicketFlightCompanyIdAndIsConfirmed(@Param("companyId") Integer companyId, @Param("isConfirmed") boolean isConfirmed);
+}
