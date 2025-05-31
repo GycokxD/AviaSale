@@ -15,4 +15,7 @@ public interface BookingRepository extends JpaRepository<Booking, Integer> {
 
     @Query("SELECT COUNT(b) FROM Booking b WHERE b.ticket.flight.company.id = :companyId AND b.isConfirmed = :isConfirmed")
     long countByTicketFlightCompanyIdAndIsConfirmed(@Param("companyId") Integer companyId, @Param("isConfirmed") boolean isConfirmed);
+
+    @Query("SELECT b FROM Booking b WHERE b.ticket.flight.id = :flightId")
+    Page<Booking> findByTicketFlightId(@Param("flightId") Integer flightId, Pageable pageable);
 }

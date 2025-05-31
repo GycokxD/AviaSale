@@ -1,5 +1,6 @@
 package kg.attractor.aviasale.service.impl;
 
+import kg.attractor.aviasale.model.Booking;
 import kg.attractor.aviasale.model.Company;
 import kg.attractor.aviasale.model.Flight;
 import kg.attractor.aviasale.model.Role;
@@ -99,5 +100,10 @@ public class AdminServiceImpl implements AdminService {
     @Override
     public long getBookingCount(Integer companyId) {
         return bookingRepository.countByTicketFlightCompanyIdAndIsConfirmed(companyId, true);
+    }
+
+    @Override
+    public Page<Booking> getFlightBookings(Integer flightId, Pageable pageable) {
+        return bookingRepository.findByTicketFlightId(flightId, pageable);
     }
 }

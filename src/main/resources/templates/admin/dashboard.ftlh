@@ -54,15 +54,16 @@
                                 <td>${company.id}</td>
                                 <td>${company.name}</td>
                                 <td>${company.getUser().email}</td>
-                                <td>${company.getUser().enabled?then('Active', 'Frozen')}</td>
+                                <td>${company.getUser().isEnabled()?then('Active', 'Inactive')}</td>
                                 <td>
                                     <form action="/admin/company/toggle" method="post" style="display:inline;">
                                         <input type="hidden" name="companyId" value="${company.id}">
-                                        <input type="hidden" name="freeze" value="${company.getUser().enabled?then('true', 'false')}">
-                                        <button type="submit" class="btn btn-sm btn-${company.getUser().enabled?then('danger', 'success')}">
-                                            ${company.getUser().enabled?then('Freeze', 'Unfreeze')}
+                                        <input type="hidden" name="freeze" value="${company.getUser().isEnabled()?then('true', 'false')}">
+                                        <button type="submit" class="btn btn-sm btn-${company.getUser().isEnabled()?then('danger', 'success')}">
+                                            ${company.getUser().isEnabled()?then('Freeze', 'Unfreeze')}
                                         </button>
                                     </form>
+                                    <a href="/admin/company/flights?companyId=${company.id}" class="btn btn-sm btn-primary">View Flights</a>
                                 </td>
                             </tr>
                         </#list>

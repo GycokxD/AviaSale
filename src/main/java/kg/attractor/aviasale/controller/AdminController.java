@@ -1,7 +1,9 @@
 package kg.attractor.aviasale.controller;
 
+import kg.attractor.aviasale.model.Booking;
 import kg.attractor.aviasale.service.AdminService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -59,5 +61,14 @@ public class AdminController {
         model.addAttribute("flights", adminService.getCompanyFlights(companyId, PageRequest.of(page, size)));
         model.addAttribute("bookingCount", adminService.getBookingCount(companyId));
         return "admin/flights";
+    }
+
+    @GetMapping("/admin/flight/bookings")
+    public String viewFlightBookings(@RequestParam Integer flightId, Model model,
+                                     @RequestParam(defaultValue = "0") int page,
+                                     @RequestParam(defaultValue = "10") int size) {
+        Page<Booking> bookings = adminService.getFlightBookings(flightId, PageRequest.of(page, size));
+        model.addAttribute("bookings", bookings);
+        return "admin/bookings";
     }
 }
