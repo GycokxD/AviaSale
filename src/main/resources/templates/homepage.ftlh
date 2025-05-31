@@ -58,18 +58,18 @@
             </div>
         </div>
 
-        <#if tickets?? && tickets?has_content>
+        <#if flights?? && flights?has_content>
             <div class="mt-5">
                 <h2 class="mb-4">Available Flights</h2>
 
-                <#list tickets.content as ticket>
+                <#list flights.content as flight>
                     <div class="card mb-4 shadow-sm">
                         <div class="card-body">
                             <div class="row align-items-center">
                                 <div class="col-md-1">
-                                    <#if ticket.flight.company.logo??>
-                                        <img src="${ticket.flight.company.logo}"
-                                             alt="${ticket.flight.company.name}"
+                                    <#if flight.company.logo??>
+                                        <img src="${flight.company.logo}"
+                                             alt="${flight.company.name}"
                                              class="img-fluid rounded">
                                     <#else>
                                         <div class="bg-light border rounded p-2 text-center">
@@ -81,12 +81,8 @@
                                 <div class="col-md-7">
                                     <div class="d-flex justify-content-between">
                                         <div>
-                                            <h5 class="mb-0">${ticket.flight.departureCity.name} → ${ticket.flight.arrivalCity.name}</h5>
-                                            <small class="text-muted">${ticket.flight.company.name}</small>
-                                        </div>
-                                        <div class="text-end">
-                                            <h4 class="text-primary mb-0">$${ticket.price}</h4>
-                                            <small class="text-success">${ticket.ticketClass.ticketClass}</small>
+                                            <h5 class="mb-0">${flight.departureCity.name} → ${flight.arrivalCity.name}</h5>
+                                            <small class="text-muted">${flight.company.name} - ${flight.flightNumber}</small>
                                         </div>
                                     </div>
 
@@ -94,57 +90,41 @@
 
                                     <div class="d-flex justify-content-between">
                                         <div>
-                                            <strong>${ticket.flight.departureTime}</strong>
-                                            <div class="text-muted">${ticket.flight.departureCity.name}</div>
+                                            <strong>${flight.departureTime}</strong>
+                                            <div class="text-muted">${flight.departureCity.name}</div>
                                         </div>
                                         <div class="text-center">
                                             <div class="text-muted">
                                                 <i class="bi bi-arrow-right"></i>
                                             </div>
-                                            <#if ticket.flight.duration??>
-                                                ${ticket.flight.duration.toHours()}h ${ticket.flight.duration.toMinutesPart()}m
+                                            <#if flight.getDuration()??>
+                                                ${flight.getDuration().toHours()}h ${flight.getDuration().toMinutesPart()}m
                                             <#else>
                                                 -
                                             </#if>
                                         </div>
                                         <div>
-                                            <strong>${ticket.flight.arrivalTime}</strong>
-                                            <div class="text-muted">${ticket.flight.arrivalCity.name}</div>
+                                            <strong>${flight.arrivalTime}</strong>
+                                            <div class="text-muted">${flight.arrivalCity.name}</div>
                                         </div>
                                     </div>
                                 </div>
 
                                 <div class="col-md-4 text-end">
-                                    <#if currentUser?? && currentUser.roles?map(role -> role.role)?seq_contains('USER')>
-                                        <button class="btn btn-primary w-100 py-2 book-flight-btn"
-                                                data-ticket-id="${ticket.id}"
-                                                data-flight-number="${ticket.flight.flightNumber}"
-                                                data-departure-city="${ticket.flight.departureCity.name}"
-                                                data-arrival-city="${ticket.flight.arrivalCity.name}"
-                                                data-departure-time="${ticket.flight.departureTime}"
-                                                data-arrival-time="${ticket.flight.arrivalTime}"
-                                                data-duration="<#if ticket.flight.duration??>${ticket.flight.duration.toHours()}h ${ticket.flight.duration.toMinutesPart()}m<#else>-</#if>"
-                                                data-price="${ticket.price}"
-                                                data-class="${ticket.ticketClass.ticketClass}"
-                                                data-seat-number="${ticket.seatNumber}">
-                                            <i class="bi bi-ticket me-2"></i>Book Now
-                                        </button>
-                                    <#else>
-                                        <a href="/login" class="btn btn-outline-primary w-100 py-2">
-                                            <i class="bi bi-box-arrow-in-right me-2"></i>Login to Book
-                                        </a>
-                                    </#if>
+                                    <a href="/flight/${flight.id}/tickets" class="btn btn-primary w-100 py-2">
+                                        <i class="bi bi-ticket me-2"></i>View Tickets
+                                    </a>
                                 </div>
                             </div>
                         </div>
                     </div>
                 </#list>
 
-                <#if tickets.totalPages gt 1>
+                <#if flights.totalPages gt 1>
                     <nav class="mt-4">
                         <ul class="pagination justify-content-center">
-                            <#list 1..tickets.totalPages as p>
-                                <li class="page-item ${(tickets.number == p-1)?then('active', '')}">
+                            <#list 1..flights.totalPages as p>
+                                <li class="page-item ${(flights.number == p-1)?then('active', '')}">
                                     <a class="page-link"
                                        href="/?fromCityId=${criteria.fromCityId!}&toCityId=${criteria.toCityId!}&departureDate=${criteria.departureDate!}&returnDate=${criteria.returnDate!}&page=${p-1}">
                                         ${p}
@@ -169,7 +149,7 @@
         <div style="position: relative; margin: 5% auto; width: 90%; max-width: 500px; background: white; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.2);">
             <div style="padding: 20px; border-bottom: 1px solid #dee2e6;">
                 <h5 style="margin: 0;">Book Ticket</h5>
-                <button id="closeModalBtn" style="position: absolute; top: 15px; right: 15px; background: none; border: none; font-size: 1.5rem; cursor: pointer;">&times;</button>
+                <button id="closeModalBtn" style="position: absolute; top: 15px; right: 15px; background: none; border: none; font-size: 1.5rem; cursor: pointer;">×</button>
             </div>
             <div id="modalBody" style="padding: 20px;">
                 <p><strong>Flight:</strong> <span id="modalFlightNumber"></span></p>

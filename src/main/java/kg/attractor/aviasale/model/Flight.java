@@ -3,6 +3,7 @@ package kg.attractor.aviasale.model;
 import jakarta.persistence.*;
 import lombok.*;
 
+import java.time.Duration;
 import java.time.LocalDateTime;
 
 @Setter
@@ -37,4 +38,9 @@ public class Flight {
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "company_id", nullable = false, foreignKey = @ForeignKey(name = "fk_flight_company"))
     private Company company;
+
+    @Transient
+    public Duration getDuration() {
+        return Duration.between(departureTime, arrivalTime);
+    }
 }
