@@ -1,0 +1,318 @@
+databaseChangeLog:
+  - changeSet:
+      id: 001_create_tables
+      author: DENISTRONIN
+      changes:
+        - createTable:
+            tableName: roles
+            columns:
+              - column:
+                  name: id
+                  type: long
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: role
+                  type: varchar(50)
+                  constraints:
+                    nullable: false
+                    unique: true
+        - sql:
+            sql: ALTER TABLE roles ADD CONSTRAINT chk_role CHECK (role IN ('USER', 'COMPANY', 'ADMIN'))
+
+        - createTable:
+            tableName: users
+            columns:
+              - column:
+                  name: id
+                  type: int
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: name
+                  type: varchar(100)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: surname
+                  type: varchar(100)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: email
+                  type: varchar(100)
+                  constraints:
+                    nullable: false
+                    unique: true
+              - column:
+                  name: password
+                  type: varchar(100)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: phone_number
+                  type: varchar(55)
+                  constraints:
+                    nullable: false
+                    unique: true
+              - column:
+                  name: avatar
+                  type: varchar(255)
+              - column:
+                  name: enabled
+                  type: boolean
+                  constraints:
+                    nullable: false
+
+        - createTable:
+            tableName: users_roles
+            columns:
+              - column:
+                  name: user_id
+                  type: int
+                  constraints:
+                    nullable: false
+                    foreignKeyName: fk_users_roles_user
+                    references: users(id)
+              - column:
+                  name: role_id
+                  type: long
+                  constraints:
+                    nullable: false
+                    foreignKeyName: fk_users_roles_role
+                    references: roles(id)
+        - sql:
+            sql: ALTER TABLE users_roles ADD CONSTRAINT uq_user_role UNIQUE (user_id, role_id)
+
+        - createTable:
+            tableName: companies
+            columns:
+              - column:
+                  name: id
+                  type: int
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: name
+                  type: varchar(255)
+                  constraints:
+                    nullable: false
+                    unique: true
+              - column:
+                  name: logo
+                  type: varchar(255)
+              - column:
+                  name: user_id
+                  type: int
+                  constraints:
+                    foreignKeyName: fk_company_user
+                    nullable: false
+                    references: users(id)
+
+        - createTable:
+            tableName: cities
+            columns:
+              - column:
+                  name: id
+                  type: int
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: name
+                  type: varchar(100)
+                  constraints:
+                    nullable: false
+                    unique: true
+
+        - createTable:
+            tableName: ticket_classes
+            columns:
+              - column:
+                  name: id
+                  type: int
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: class
+                  type: varchar(50)
+                  constraints:
+                    nullable: false
+                    unique: true
+        - sql:
+            sql: ALTER TABLE ticket_classes ADD CONSTRAINT chk_class CHECK (class IN ('ECONOMY', 'BUSINESS'))
+
+        - createTable:
+            tableName: flights
+            columns:
+              - column:
+                  name: id
+                  type: int
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: flight_number
+                  type: varchar(50)
+                  constraints:
+                    nullable: false
+                    unique: true
+              - column:
+                  name: departure_city_id
+                  type: int
+                  constraints:
+                    foreignKeyName: fk_flight_departure_city
+                    nullable: false
+                    references: cities(id)
+              - column:
+                  name: arrival_city_id
+                  type: int
+                  constraints:
+                    foreignKeyName: fk_flight_arrival_city
+                    nullable: false
+                    references: cities(id)
+              - column:
+                  name: departure_time
+                  type: timestamp
+                  constraints:
+                    nullable: false
+              - column:
+                  name: arrival_time
+                  type: timestamp
+                  constraints:
+                    nullable: false
+              - column:
+                  name: company_id
+                  type: int
+                  constraints:
+                    foreignKeyName: fk_flight_company
+                    nullable: false
+                    references: companies(id)
+
+        - createTable:
+            tableName: tickets
+            columns:
+              - column:
+                  name: id
+                  type: int
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: flight_id
+                  type: int
+                  constraints:
+                    foreignKeyName: fk_ticket_flight
+                    nullable: false
+                    references: flights(id)
+              - column:
+                  name: seat_number
+                  type: varchar(10)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: class_id
+                  type: int
+                  constraints:
+                    foreignKeyName: fk_ticket_class
+                    nullable: false
+                    references: ticket_classes(id)
+              - column:
+                  name: price
+                  type: decimal(10,2)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: is_available
+                  type: boolean
+                  constraints:
+                    nullable: false
+              - column:
+                  name: created_date
+                  type: timestamp
+                  constraints:
+                    nullable: false
+        - sql:
+            sql: ALTER TABLE tickets ADD CONSTRAINT uq_flight_seat UNIQUE (flight_id, seat_number)
+
+        - createTable:
+            tableName: bookings
+            columns:
+              - column:
+                  name: id
+                  type: int
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: user_id
+                  type: int
+                  constraints:
+                    foreignKeyName: fk_booking_user
+                    nullable: false
+                    references: users(id)
+              - column:
+                  name: ticket_id
+                  type: int
+                  constraints:
+                    foreignKeyName: fk_booking_ticket
+                    nullable: false
+                    references: tickets(id)
+              - column:
+                  name: booking_time
+                  type: timestamp
+                  constraints:
+                    nullable: false
+              - column:
+                  name: is_confirmed
+                  type: boolean
+                  constraints:
+                    nullable: false
+        - sql:
+            sql: ALTER TABLE bookings ADD CONSTRAINT uq_booking_ticket UNIQUE (ticket_id)
+
+        - createIndex:
+            indexName: idx_user_email
+            tableName: users
+            unique: true
+            columns:
+              - column:
+                  name: email
+        - createIndex:
+            indexName: idx_user_phone
+            tableName: users
+            unique: true
+            columns:
+              - column:
+                  name: phone_number
+        - createIndex:
+            indexName: idx_flight_number
+            tableName: flights
+            unique: true
+            columns:
+              - column:
+                  name: flight_number
+        - createIndex:
+            indexName: idx_flight_company
+            tableName: flights
+            columns:
+              - column:
+                  name: company_id
+        - createIndex:
+            indexName: idx_ticket_flight
+            tableName: tickets
+            columns:
+              - column:
+                  name: flight_id
