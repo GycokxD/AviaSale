@@ -13,36 +13,37 @@
             <div class="card-body">
                 <h2 class="mb-4">Update Profile</h2>
                 <form action="/profile/update" method="post" class="d-grid gap-3">
+                    <input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}">
                     <div>
                         <label for="name" class="form-label">Name</label>
                         <input type="text" id="name" name="name" required class="form-input"
                                value="${profile.name}">
-                        <#if errors?? && errors.hasFieldErrors('name')>
-                            <p class="text-danger small">${errors.getFieldError('name').defaultMessage}</p>
+                        <#if result?? && result.hasFieldErrors('name')>
+                            <p class="text-danger small">${result.getFieldError('name').defaultMessage}</p>
                         </#if>
                     </div>
                     <div>
                         <label for="surname" class="form-label">Surname</label>
                         <input type="text" id="surname" name="surname" required class="form-input"
                                value="${profile.surname}">
-                        <#if errors?? && errors.hasFieldErrors('surname')>
-                            <p class="text-danger small">${errors.getFieldError('surname').defaultMessage}</p>
+                        <#if result?? && result.hasFieldErrors('surname')>
+                            <p class="text-danger small">${result.getFieldError('surname').defaultMessage}</p>
                         </#if>
                     </div>
                     <div>
                         <label for="email" class="form-label">Email</label>
                         <input type="email" id="email" name="email" required class="form-input"
                                value="${profile.email}">
-                        <#if errors?? && errors.hasFieldErrors('email')>
-                            <p class="text-danger small">${errors.getFieldError('email').defaultMessage}</p>
+                        <#if result?? && result.hasFieldErrors('email')>
+                            <p class="text-danger small">${result.getFieldError('email').defaultMessage}</p>
                         </#if>
                     </div>
                     <div>
                         <label for="phoneNumber" class="form-label">Phone Number</label>
                         <input type="text" id="phoneNumber" name="phoneNumber" required class="form-input"
                                value="${profile.phoneNumber}">
-                        <#if errors?? && errors.hasFieldErrors('phoneNumber')>
-                            <p class="text-danger small">${errors.getFieldError('phoneNumber').defaultMessage}</p>
+                        <#if result?? && result.hasFieldErrors('phoneNumber')>
+                            <p class="text-danger small">${result.getFieldError('phoneNumber').defaultMessage}</p>
                         </#if>
                     </div>
                     <button type="submit" class="btn btn-primary w-100 py-2">Update Profile</button>

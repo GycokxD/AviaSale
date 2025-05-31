@@ -1,5 +1,7 @@
 package kg.attractor.aviasale.controller;
 
+import jakarta.validation.Valid;
+import kg.attractor.aviasale.dto.RegisterDTO;
 import kg.attractor.aviasale.model.Booking;
 import kg.attractor.aviasale.service.AdminService;
 import lombok.AllArgsConstructor;
@@ -8,7 +10,9 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
@@ -27,13 +31,31 @@ public class AdminController {
     }
 
     @PostMapping("/admin/company/create")
-    public String createCompany(@RequestParam String name, @RequestParam String email,
-                                @RequestParam String password, @RequestParam String phoneNumber, Model model) {
+    public String createCompany(@Valid @ModelAttribute("registerDTO") RegisterDTO registerDTO,
+                                BindingResult result,
+                                Model model) {
+        if (registerDTO.getPassword() != null && !registerDTO.getPassword().equals(registerDTO.getConfirmPassword())) {
+            result.rejectValue("confirmPassword", "error.confirmPassword", "Passwords do not match");
+        }
+
+        if (result.hasErrors()) {
+            model.addAttribute("registerDTO", registerDTO);
+            model.addAttribute("companies", adminService.getAllCompanies(PageRequest.of(0, 10)));
+            model.addAttribute("result", result);
+            return "admin/dashboard";
+        }
+
         try {
-            adminService.createCompany(name, email, password, phoneNumber);
+            adminService.createCompany(
+                    registerDTO.getName(),
+                    registerDTO.getEmail(),
+                    registerDTO.getPassword(),
+                    registerDTO.getPhoneNumber()
+            );
             return "redirect:/admin?success=Company created successfully";
         } catch (IllegalArgumentException e) {
             model.addAttribute("error", e.getMessage());
+            model.addAttribute("registerDTO", registerDTO);
             model.addAttribute("companies", adminService.getAllCompanies(PageRequest.of(0, 10)));
             return "admin/dashboard";
         }

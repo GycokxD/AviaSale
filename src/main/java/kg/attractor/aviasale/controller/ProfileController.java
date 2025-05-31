@@ -37,6 +37,7 @@ public class ProfileController {
         if (result.hasErrors()) {
             model.addAttribute("profile", profile);
             model.addAttribute("bookings", profileService.getUserBookings(principal.getName(), PageRequest.of(0, 10)));
+            model.addAttribute("result", result);
             return "profile";
         }
         try {

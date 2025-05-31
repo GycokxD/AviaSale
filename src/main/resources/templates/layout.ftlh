@@ -1,10 +1,13 @@
 <#macro layout title="" active="">
+    <#import "/spring.ftl" as spring>
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>${title} - AviaSale</title>
+    <meta name="_csrf" content="${_csrf.token}">
+    <meta name="_csrf_header" content="${_csrf.headerName}">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <style>
         body {
@@ -40,7 +43,9 @@
         <a href="/" class="text-white text-decoration-none fs-3 fw-bold">AviaSale</a>
         <nav class="d-flex gap-4">
             <a href="/" class="nav-link text-white">Home</a>
-            <a href="/company" class="nav-link text-white">Company</a>
+            <#if SPRING_SECURITY_CONTEX??>
+                <a href="/company" class="nav-link text-white">Company</a>
+            </#if>
             <#if SPRING_SECURITY_CONTEXT??>
                 <a href="/profile" class="nav-link text-white">Profile</a>
                 <a href="/logout" class="nav-link text-white">Logout</a>

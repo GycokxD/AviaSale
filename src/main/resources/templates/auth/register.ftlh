@@ -9,6 +9,7 @@
             <p class="text-danger text-center mb-4">Please correct the errors below</p>
         </#if>
         <form action="/register" method="post" class="d-grid gap-3">
+            <input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}">
             <div>
                 <label for="name" class="form-label">Name</label>
                 <input type="text" id="name" name="name" required class="form-input"

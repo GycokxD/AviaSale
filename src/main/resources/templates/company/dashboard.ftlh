@@ -29,6 +29,7 @@
                 <div class="card-body">
                     <h3 class="mb-4">Create New Flight</h3>
                     <form action="/company/flight/create" method="post" class="d-grid gap-3">
+                        <input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}">
                         <div>
                             <label for="flightNumber" class="form-label">Flight Number</label>
                             <input type="text" id="flightNumber" name="flightNumber" required class="form-control"

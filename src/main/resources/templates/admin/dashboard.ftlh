@@ -3,31 +3,71 @@
     <div class="container py-4">
         <h1 class="mb-4 text-center">Admin Portal</h1>
         <#if error??>
-            <p class="text-danger text-center mb-4">${error}</p>
+            <div class="alert alert-danger text-center mb-4">${error}</div>
         </#if>
         <#if RequestParameters.success??>
-            <p class="text-success text-muted mb-4">${RequestParameters.success}</p>
+            <div class="alert alert-success text-center mb-4">${RequestParameters.success}</div>
         </#if>
 
         <div class="card shadow-sm mb-5">
             <div class="card-body">
                 <h2 class="mb-4">Create New Company</h2>
                 <form action="/admin/company/create" method="post" class="d-grid gap-3">
+                    <input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}">
+                    <#if result?? && result.hasGlobalErrors()>
+                        <div class="alert alert-danger">
+                            <#list result.globalErrors as error>
+                                <p>${error.defaultMessage}</p>
+                            </#list>
+                        </div>
+                    </#if>
                     <div>
                         <label for="name" class="form-label">Company Name</label>
-                        <input type="text" id="name" name="name" required class="form-input">
+                        <input type="text" id="name" name="name" required class="form-control"
+                               value="${(registerDTO.name)!''}">
+                        <#if result?? && result.hasFieldErrors('name')>
+                            <div class="text-danger small">
+                                ${result.getFieldError('name').defaultMessage}
+                            </div>
+                        </#if>
                     </div>
                     <div>
                         <label for="email" class="form-label">Email</label>
-                        <input type="email" id="email" name="email" required class="form-input">
+                        <input type="email" id="email" name="email" required class="form-control"
+                               value="${(registerDTO.email)!''}">
+                        <#if result?? && result.hasFieldErrors('email')>
+                            <div class="text-danger small">
+                                ${result.getFieldError('email').defaultMessage}
+                            </div>
+                        </#if>
                     </div>
                     <div>
                         <label for="password" class="form-label">Password</label>
-                        <input type="password" id="password" name="password" required class="form-input">
+                        <input type="password" id="password" name="password" required class="form-control">
+                        <#if result?? && result.hasFieldErrors('password')>
+                            <div class="text-danger small">
+                                ${result.getFieldError('password').defaultMessage}
+                            </div>
+                        </#if>
+                    </div>
+                    <div>
+                        <label for="confirmPassword" class="form-label">Confirm Password</label>
+                        <input type="password" id="confirmPassword" name="confirmPassword" required class="form-control">
+                        <#if result?? && result.hasFieldErrors('confirmPassword')>
+                            <div class="text-danger small">
+                                ${result.getFieldError('confirmPassword').defaultMessage}
+                            </div>
+                        </#if>
                     </div>
                     <div>
                         <label for="phoneNumber" class="form-label">Phone Number</label>
-                        <input type="text" id="phoneNumber" name="phoneNumber" required class="form-input" placeholder="+1234567890">
+                        <input type="text" id="phoneNumber" name="phoneNumber" required class="form-control"
+                               placeholder="+1234567890" value="${(registerDTO.phoneNumber)!''}">
+                        <#if result?? && result.hasFieldErrors('phoneNumber')>
+                            <div class="text-danger small">
+                                ${result.getFieldError('phoneNumber').defaultMessage}
+                            </div>
+                        </#if>
                     </div>
                     <button type="submit" class="btn btn-primary w-100 py-2">Create Company</button>
                 </form>
