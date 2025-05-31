@@ -22,3 +22,17 @@ spring:
         generate_statistics: false
         format_sql: true
         show_sql: false
+
+logging:
+  file:
+    path: logs
+  level:
+    root: info
+    org:
+      hibernate:
+        type: error
+        stat: info
+      springframework:
+        security: info
+    web: info
+    sql: error
