@@ -1,6 +1,5 @@
 package kg.attractor.aviasale.config;
 
-import kg.attractor.aviasale.repository.UserRepository;
 import kg.attractor.aviasale.service.impl.CustomUserDetailsService;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -10,7 +9,6 @@ import org.springframework.security.config.annotation.authentication.configurati
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
-import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
@@ -30,8 +28,8 @@ public class SecurityConfig {
         http
                 .csrf(AbstractHttpConfigurer::disable)
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/", "/search", "/login", "/register", "/css/**", "/js/**").permitAll()
-                        .requestMatchers("/search/suggestions", "/logos/**").permitAll()
+                        .requestMatchers("/", "/search", "/login", "/register", "/css/**", "/js/**", "/logos/**").permitAll()
+                        .requestMatchers("/search/suggestions", "/flight/tickets").permitAll()
                         .requestMatchers("/book/**").hasRole("USER")
                         .requestMatchers("/company/**").hasRole("COMPANY")
                         .requestMatchers("/admin/**").hasRole("ADMIN")
