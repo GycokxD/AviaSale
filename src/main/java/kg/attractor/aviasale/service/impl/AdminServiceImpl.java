@@ -1,12 +1,10 @@
 package kg.attractor.aviasale.service.impl;
 
 import kg.attractor.aviasale.model.Company;
+import kg.attractor.aviasale.model.Flight;
 import kg.attractor.aviasale.model.Role;
 import kg.attractor.aviasale.model.User;
-import kg.attractor.aviasale.repository.BookingRepository;
-import kg.attractor.aviasale.repository.CompanyRepository;
-import kg.attractor.aviasale.repository.RoleRepository;
-import kg.attractor.aviasale.repository.UserRepository;
+import kg.attractor.aviasale.repository.*;
 import kg.attractor.aviasale.service.AdminService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
@@ -24,16 +22,18 @@ public class AdminServiceImpl implements AdminService {
     private final CompanyRepository companyRepository;
     private final PasswordEncoder passwordEncoder;
     private final BookingRepository bookingRepository;
+    private final FlightRepository flightRepository;
 
     @Autowired
     public AdminServiceImpl(UserRepository userRepository, RoleRepository roleRepository,
                             CompanyRepository companyRepository, PasswordEncoder passwordEncoder,
-                            BookingRepository bookingRepository) {
+                            BookingRepository bookingRepository, FlightRepository flightRepository) {
         this.userRepository = userRepository;
         this.roleRepository = roleRepository;
         this.companyRepository = companyRepository;
         this.passwordEncoder = passwordEncoder;
         this.bookingRepository = bookingRepository;
+        this.flightRepository = flightRepository;
     }
 
     @Override
@@ -89,5 +89,15 @@ public class AdminServiceImpl implements AdminService {
     @Override
     public Page<Company> getAllCompanies(Pageable pageable) {
         return companyRepository.findAll(pageable);
+    }
+
+    @Override
+    public Page<Flight> getCompanyFlights(Integer companyId, Pageable pageable) {
+        return flightRepository.findByCompanyId(companyId, pageable);
+    }
+
+    @Override
+    public long getBookingCount(Integer companyId) {
+        return bookingRepository.countByTicketFlightCompanyIdAndIsConfirmed(companyId, true);
     }
 }

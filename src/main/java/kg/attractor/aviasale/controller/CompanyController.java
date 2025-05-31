@@ -9,10 +9,8 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
 
 import java.security.Principal;
 
@@ -72,5 +70,19 @@ public class CompanyController {
                                       @RequestParam(defaultValue = "10") int size) {
         model.addAttribute("bookings", companyService.getCompanyBookings(principal.getName(), PageRequest.of(page, size)));
         return "company/bookings";
+    }
+
+    @PostMapping("/company/upload-logo")
+    public String uploadLogo(@RequestParam("logo") MultipartFile file, Principal principal, Model model) {
+        try {
+            companyService.uploadLogo(principal.getName(), file);
+            return "redirect:/company?success=Logo uploaded successfully";
+        } catch (IllegalArgumentException e) {
+            model.addAttribute("error", e.getMessage());
+            model.addAttribute("flights", companyService.getCompanyFlights(principal.getName(), PageRequest.of(0, 10)));
+            model.addAttribute("flightCreation", new FlightCreationDTO());
+            model.addAttribute("cities", cityRepository.findAll());
+            return "company/dashboard";
+        }
     }
 }

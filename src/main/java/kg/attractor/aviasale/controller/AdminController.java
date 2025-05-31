@@ -51,4 +51,13 @@ public class AdminController {
             return "admin/dashboard";
         }
     }
+
+    @GetMapping("/admin/company/flights")
+    public String viewCompanyFlights(@RequestParam Integer companyId, Model model,
+                                     @RequestParam(defaultValue = "0") int page,
+                                     @RequestParam(defaultValue = "10") int size) {
+        model.addAttribute("flights", adminService.getCompanyFlights(companyId, PageRequest.of(page, size)));
+        model.addAttribute("bookingCount", adminService.getBookingCount(companyId));
+        return "admin/flights";
+    }
 }

@@ -62,7 +62,6 @@
                             <th>Seat</th>
                             <th>Price</th>
                             <th>Booking Time</th>
-                            <th>Status</th>
                         </tr>
                         </thead>
                         <tbody>
@@ -73,7 +72,6 @@
                                 <td>${booking.ticket.seatNumber}</td>
                                 <td>$${booking.ticket.price}</td>
                                 <td>${booking.bookingTime}</td>
-                                <td>${booking.isConfirmed?then('Confirmed', 'Pending')}</td>
                             </tr>
                         </#list>
                         </tbody>

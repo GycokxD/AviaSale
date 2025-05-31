@@ -6,6 +6,7 @@ import kg.attractor.aviasale.model.Flight;
 import kg.attractor.aviasale.model.Ticket;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.web.multipart.MultipartFile;
 
 public interface CompanyService {
     void createFlight(String companyEmail, FlightCreationDTO dto);
@@ -15,4 +16,6 @@ public interface CompanyService {
     Page<Ticket> getFlightTickets(Integer flightId, Pageable pageable);
 
     Page<Booking> getCompanyBookings(String companyEmail, Pageable pageable);
+
+    void uploadLogo(String companyEmail, MultipartFile file);
 }

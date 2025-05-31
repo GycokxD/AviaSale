@@ -11,6 +11,19 @@
 
         <div class="card shadow-sm mb-5">
             <div class="card-body">
+                <h2 class="mb-4">Upload Logo</h2>
+                <form action="/company/upload-logo" method="post" enctype="multipart/form-data" class="d-grid gap-3">
+                    <div>
+                        <label for="logo" class="form-label">Company Logo</label>
+                        <input type="file" id="logo" name="logo" accept="image/*" required class="form-input">
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100 py-2">Upload Logo</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="card shadow-sm mb-5">
+            <div class="card-body">
                 <h2 class="mb-4">Create New Flight</h2>
                 <form action="/company/flight/create" method="post" class="d-grid gap-3">
                     <div>
@@ -57,7 +70,7 @@
                         <label for="arrivalTime" class="form-label">Arrival Time</label>
                         <input type="datetime-local" id="arrivalTime" name="arrivalTime" required class="form-input"
                                value="${(flightCreation.arrivalTime)!''}">
-                        <#if errors?? && errors.hasFieldErrorsavailablTime('arrivalTime')>
+                        <#if errors?? && errors.hasFieldErrors('arrivalTime')>
                             <p class="text-danger small">${errors.getFieldError('arrivalTime').defaultMessage}</p>
                         </#if>
                     </div>

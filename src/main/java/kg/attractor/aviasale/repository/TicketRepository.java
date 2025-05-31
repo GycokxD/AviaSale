@@ -7,6 +7,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 
 public interface TicketRepository extends JpaRepository<Ticket, Integer> {
 
@@ -23,4 +24,19 @@ public interface TicketRepository extends JpaRepository<Ticket, Integer> {
     );
 
     Page<Ticket> findByFlightId(Integer flightId, Pageable pageable);
+
+    @Query("SELECT t FROM Ticket t " +
+            "JOIN t.flight f " +
+            "JOIN f.departureCity dc " +
+            "JOIN f.arrivalCity ac " +
+            "WHERE t.isAvailable = true " +
+            "AND dc.name = :fromCity " +
+            "AND ac.name = :toCity " +
+            "AND f.departureTime >= :departureStart " +
+            "AND f.arrivalTime <= :arrivalEnd")
+    Page<Ticket> findAvailableTickets(@Param("fromCity") String fromCity,
+                                      @Param("toCity") String toCity,
+                                      @Param("departureStart") LocalDateTime departureStart,
+                                      @Param("arrivalEnd") LocalDateTime arrivalEnd,
+                                      Pageable pageable);
 }

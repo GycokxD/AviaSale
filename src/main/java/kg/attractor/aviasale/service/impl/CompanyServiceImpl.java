@@ -8,8 +8,13 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
+import org.springframework.web.multipart.MultipartFile;
 
+import java.io.IOException;
 import java.math.BigDecimal;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.time.LocalDateTime;
 
 @Service
@@ -22,6 +27,8 @@ public class CompanyServiceImpl implements CompanyService {
     private final TicketClassRepository ticketClassRepository;
     private final TicketRepository ticketRepository;
     private final BookingRepository bookingRepository;
+
+    private final String uploadDir = "uploads/logos/";
 
     @Autowired
     public CompanyServiceImpl(UserRepository userRepository, CompanyRepository companyRepository,
@@ -114,5 +121,31 @@ public class CompanyServiceImpl implements CompanyService {
         Company company = companyRepository.findById(user.getId())
                 .orElseThrow(() -> new IllegalArgumentException("Company not found"));
         return bookingRepository.findByTicketFlightCompanyId(company.getId(), pageable);
+    }
+
+    @Override
+    public void uploadLogo(String companyEmail, MultipartFile file) {
+        if (file.isEmpty()) {
+            throw new IllegalArgumentException("No file uploaded");
+        }
+        if (!file.getContentType().startsWith("image/")) {
+            throw new IllegalArgumentException("File must be an image");
+        }
+
+        User user = userRepository.findByEmail(companyEmail)
+                .orElseThrow(() -> new IllegalArgumentException("Company user not found"));
+        Company company = companyRepository.findById(user.getId())
+                .orElseThrow(() -> new IllegalArgumentException("Company not found"));
+
+        try {
+            String fileName = company.getId() + "_" + file.getOriginalFilename();
+            Path path = Paths.get(uploadDir + fileName);
+            Files.createDirectories(path.getParent());
+            Files.write(path, file.getBytes());
+            company.setLogo(fileName);
+            companyRepository.save(company);
+        } catch (IOException e) {
+            throw new IllegalArgumentException("Failed to upload logo: " + e.getMessage());
+        }
     }
 }
