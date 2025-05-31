@@ -33,8 +33,8 @@
                             <label for="flightNumber" class="form-label">Flight Number</label>
                             <input type="text" id="flightNumber" name="flightNumber" required class="form-control"
                                    value="${(flightCreation.flightNumber)!''}">
-                            <#if errors?? && errors.hasFieldErrors('flightNumber')>
-                                <div class="text-danger small">${errors.getFieldError('flightNumber').defaultMessage}</div>
+                            <#if result?? && result.hasFieldErrors('flightNumber')>
+                                <div class="text-danger small">${result.getFieldError('flightNumber').defaultMessage}</div>
                             </#if>
                         </div>
                         <div>
@@ -45,8 +45,8 @@
                                     <option value="${city.id}" <#if flightCreation.departureCityId?? && flightCreation.departureCityId == city.id>selected</#if>>${city.name}</option>
                                 </#list>
                             </select>
-                            <#if errors?? && errors.hasFieldErrors('departureCityId')>
-                                <div class="text-danger small">${errors.getFieldError('departureCityId').defaultMessage}</div>
+                            <#if result?? && result.hasFieldErrors('departureCityId')>
+                                <div class="text-danger small">${result.getFieldError('departureCityId').defaultMessage}</div>
                             </#if>
                         </div>
                         <div>
@@ -57,24 +57,24 @@
                                     <option value="${city.id}" <#if flightCreation.arrivalCityId?? && flightCreation.arrivalCityId == city.id>selected</#if>>${city.name}</option>
                                 </#list>
                             </select>
-                            <#if errors?? && errors.hasFieldErrors('arrivalCityId')>
-                                <div class="text-danger small">${errors.getFieldError('arrivalCityId').defaultMessage}</div>
+                            <#if result?? && result.hasFieldErrors('arrivalCityId')>
+                                <div class="text-danger small">${result.getFieldError('arrivalCityId').defaultMessage}</div>
                             </#if>
                         </div>
                         <div>
                             <label for="departureTime" class="form-label">Departure Time</label>
                             <input type="datetime-local" id="departureTime" name="departureTime" required class="form-control"
                                    value="${(flightCreation.departureTime)!''}">
-                            <#if errors?? && errors.hasFieldErrors('departureTime')>
-                                <div class="text-danger small">${errors.getFieldError('departureTime').defaultMessage}</div>
+                            <#if result?? && result.hasFieldErrors('departureTime')>
+                                <div class="text-danger small">${result.getFieldError('departureTime').defaultMessage}</div>
                             </#if>
                         </div>
                         <div>
                             <label for="arrivalTime" class="form-label">Arrival Time</label>
                             <input type="datetime-local" id="arrivalTime" name="arrivalTime" required class="form-control"
                                    value="${(flightCreation.arrivalTime)!''}">
-                            <#if errors?? && errors.hasFieldErrors('arrivalTime')>
-                                <div class="text-danger small">${errors.getFieldError('arrivalTime').defaultMessage}</div>
+                            <#if result?? && result.hasFieldErrors('arrivalTime')>
+                                <div class="text-danger small">${result.getFieldError('arrivalTime').defaultMessage}</div>
                             </#if>
                         </div>
                         <button type="submit" class="btn btn-primary w-100 py-2">Create Flight</button>
@@ -137,4 +137,21 @@
             </div>
         </#if>
     </div>
+    <script>
+        document.querySelector('form[action="/company/flight/create"]').addEventListener('submit', function(e) {
+            const departureCity = document.getElementById('departureCityId').value;
+            const arrivalCity = document.getElementById('arrivalCityId').value;
+            const departureTime = new Date(document.getElementById('departureTime').value);
+            const arrivalTime = new Date(document.getElementById('arrivalTime').value);
+
+            if (departureCity === arrivalCity) {
+                e.preventDefault();
+                alert('Departure and arrival cities must be different.');
+            }
+            if (departureTime >= arrivalTime) {
+                e.preventDefault();
+                alert('Arrival time must be after departure time.');
+            }
+        });
+    </script>
 </@layout.layout>

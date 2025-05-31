@@ -20,6 +20,7 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.security.Principal;
+import java.util.Objects;
 import java.util.Optional;
 
 @Controller
@@ -70,7 +71,17 @@ public class CompanyController {
             model.addAttribute("flights", companyService.getCompanyFlights(email, PageRequest.of(0, 10)));
             model.addAttribute("cities", cityRepository.findAll());
             model.addAttribute("company", companyOpt.get());
+            model.addAttribute("result", result);
             return "company/dashboard";
+        }
+
+        if (flightCreation.getDepartureCityId().equals(flightCreation.getArrivalCityId())) {
+            result.rejectValue("arrivalCityId", "error.arrivalCityId", "Departure and arrival cities must be different");
+        }
+
+        if (flightCreation.getDepartureTime() != null && flightCreation.getArrivalTime() != null &&
+                !flightCreation.getDepartureTime().isBefore(flightCreation.getArrivalTime())) {
+            result.rejectValue("arrivalTime", "error.arrivalTime", "Arrival time must be after departure time");
         }
 
         try {
