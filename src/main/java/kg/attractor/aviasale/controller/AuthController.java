@@ -36,6 +36,8 @@ public class AuthController {
     @PostMapping("/register")
     public String register(@Valid RegisterDTO user, BindingResult result, Model model) {
         if (result.hasErrors()) {
+            model.addAttribute("result", result);
+            model.addAttribute("user", user);
             return "auth/register";
         }
         try {
@@ -43,9 +45,11 @@ public class AuthController {
             return "redirect:/login?success=Registration successful! Please log in.";
         } catch (IllegalArgumentException e) {
             model.addAttribute("error", e.getMessage());
+            model.addAttribute("user", user);
             return "auth/register";
         } catch (Exception e) {
             model.addAttribute("error", "An unexpected error occurred. Please try again.");
+            model.addAttribute("user", user);
             return "auth/register";
         }
     }
